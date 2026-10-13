@@ -3119,6 +3119,9 @@
       <entry value="5" name="SERIAL_CONTROL_DEV_TELEM4">
         <description>Fourth telemetry port</description>
       </entry>
+      <entry value="6" name="SERIAL_CONTROL_DEV_RC">
+        <description>RC receiver port</description>
+      </entry>
       <entry value="10" name="SERIAL_CONTROL_DEV_SHELL">
         <description>system shell</description>
       </entry>
