@@ -29,10 +29,15 @@
   <include>standard.xml</include>
   <include>test.xml</include>
   <!-- uAvionix.xml range of IDs:
-    messages: 10001-10999
+    messages: 10001-10049
     commands: ? - ?
   -->
   <include>uAvionix.xml</include>
+  <!-- loweheiser.xml range of IDs:
+       messages: 10150 - 10199
+       commands: 10150 - 10199
+  -->
+  <include>loweheiser.xml</include>
   <!-- storm32.xml range of IDs:
     messages: 60000 - 60049
     commands: 60000 - 60049
@@ -72,7 +77,8 @@
     commands: 52600 - 52609
   -->
   <include>stemstudios.xml</include>
-  <!--Reserved range of IDs: contact hamishwillee@gmail.com
+  <!--Reserved range of IDs: https://github.com/dronecode/mavlink-military
+    contact: @mrpollo and @hamishwillee on GitHub
     messages: 53000 - 53999
     commands: 53000 - 53999
   -->

@@ -8,11 +8,10 @@ on:
       - '*'
   workflow_dispatch: # Allows manual triggering
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# The deploy job pushes to mavlink-devguide with its own token, so GITHUB_TOKEN
+# only needs to read this repo.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   build:
@@ -43,7 +42,9 @@ jobs:
           retention-days: 1
 
   deploy:
-    if: ${{ github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.merged) }}
+    # Pushes to mavlink/mavlink-devguide with upstream's secrets: only run in
+    # mavlink/mavlink, not in forks (where a push to master also matches).
+    if: ${{ github.repository == 'mavlink/mavlink' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.merged)) }}
     needs: build
     runs-on: ubuntu-latest
 
